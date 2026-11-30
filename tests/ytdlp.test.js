@@ -90,6 +90,35 @@ test('video info reports frame rate per height', () => {
   assert.equal(short.fpsBest, 60);
 });
 
+test('video info estimates the source size the selector will fetch', () => {
+  const { api } = load();
+  const info = api.shapeInfo({
+    id: 'x', duration: 600,
+    formats: [
+      { format_id: '137', height: 1080, fps: 30, vcodec: 'avc1.640028', acodec: 'none', tbr: 4000, filesize: 300 },
+      { format_id: '299', height: 1080, fps: 60, vcodec: 'avc1.64002a', acodec: 'none', tbr: 6000, filesize_approx: 500, protocol: 'https' },
+      // 같은 화질의 HLS 는 비트레이트가 높게 적혀도 yt-dlp 가 고르지 않는다
+      { format_id: '312', height: 1080, fps: 60, vcodec: 'avc1.64002a', acodec: 'none', tbr: 9000, protocol: 'm3u8_native' },
+      { format_id: '248', height: 1080, fps: 60, vcodec: 'vp9', acodec: 'none', tbr: 3000, filesize: 999 },
+      { format_id: '136', height: 720, fps: 30, vcodec: 'avc1.4d401f', acodec: 'none', tbr: 2000 },
+      { format_id: '18', height: 360, fps: 30, vcodec: 'avc1.42001E', acodec: 'mp4a.40.2', tbr: 600, filesize: 40 },
+      { format_id: '140', ext: 'm4a', vcodec: 'none', acodec: 'mp4a.40.2', abr: 129, filesize: 10 },
+      { format_id: '139', ext: 'm4a', vcodec: 'none', acodec: 'mp4a.40.5', abr: 48, filesize: 4 },
+      { format_id: '251', ext: 'webm', vcodec: 'none', acodec: 'opus', abr: 160, filesize: 12 },
+    ],
+  });
+  // 1080p 는 60fps H.264 + 가장 좋은 AAC
+  assert.equal(info.sizes.best, 510);
+  assert.equal(info.sizes[1080], 510);
+  // 720p 는 크기를 모르니 숨긴다
+  assert.equal(info.sizes[720], null);
+  assert.equal(info.sizes[480], 40);
+  // 소리만 받을 때는 m4a
+  assert.equal(info.sizes.audio, 10);
+  // H.264 가 없으면 무엇을 받을지 몰라 비워 둔다
+  assert.equal(api.shapeInfo({ id: 'z', formats: [{ height: 1080, vcodec: 'vp9', filesize: 9 }] }).sizes.best, null);
+});
+
 test('full downloads do not receive FFmpeg HTTP-only options', () => {
   const { api } = load();
   assert.equal(api.buildArgs({ ...job, trim: { enabled: false } }, {}, 'result.txt').includes('--downloader-args'), false);

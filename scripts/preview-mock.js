@@ -30,6 +30,7 @@ if (!window.utov) {
           heights: [2160, 1440, 1080, 720, 480, 360],
           fpsByHeight: { 2160: 60, 1440: 60, 1080: 60, 720: 60, 480: 30, 360: 30 },
           fpsBest: 60,
+          sizes: { best: 356515840, 1080: 356515840, 720: 183500800, 480: 94371840, 360: 57671680, audio: 10276045 },
           hasSubtitles: true, hasAutoSubtitles: true,
           chapters: [
             { title: '오프닝', start: 0, end: 90 },

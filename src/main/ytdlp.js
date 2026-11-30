@@ -234,6 +234,44 @@ function pickSubLangs(info) {
   return out.sort((a, b) => rank(a) - rank(b)).slice(0, 6);
 }
 
+/**
+ * 화질마다 받게 될 원본 크기(바이트). 모르면 null.
+ *
+ * formatSelector 가 고르는 것을 그대로 따라 한다. 영상은 높이 상한 안에서
+ * 가장 큰 H.264(같으면 fps, 비트레이트 순), 소리는 가장 좋은 AAC 다.
+ * H.264 가 없는 영상은 무엇을 받을지 미리 알 수 없어 null 로 둔다.
+ * yt-dlp 가 주는 filesize 가 없으면 filesize_approx(추정값)를 쓴다.
+ */
+function estimateSizes(formats) {
+  const bytesOf = (f) => Number(f && f.filesize) || Number(f && f.filesize_approx) || null;
+  const rate = (f) => Number(f.tbr) || Number(f.abr) || Number(f.vbr) || 0;
+  const audioOnly = formats.filter((f) => (!f.vcodec || f.vcodec === 'none') && f.acodec && f.acodec !== 'none');
+  const bestOf = (list) => list.slice().sort((a, b) => rate(b) - rate(a))[0] || null;
+  const aac = bestOf(audioOnly.filter((f) => /^mp4a/i.test(f.acodec))) || bestOf(audioOnly);
+  const m4a = bestOf(audioOnly.filter((f) => f.ext === 'm4a')) || bestOf(audioOnly);
+  const avc = formats.filter((f) => /^avc1/i.test(f.vcodec || '') && f.height);
+
+  // 같은 화질이면 yt-dlp 는 HLS(m3u8) 보다 https 조각을 고른다. HLS 쪽은
+  // 비트레이트가 더 높게 적혀 있어 비트레이트로만 고르면 엉뚱한 것을 집는다.
+  const proto = (f) => (/^https?$/.test(f.protocol || 'https') ? 0 : 1);
+  const videoFor = (cap) => {
+    const pick = avc
+      .filter((f) => !cap || f.height <= cap)
+      .sort((a, b) => b.height - a.height || (Number(b.fps) || 0) - (Number(a.fps) || 0)
+        || proto(a) - proto(b) || rate(b) - rate(a))[0];
+    if (!pick) return null;
+    const v = bytesOf(pick);
+    // 소리가 같이 든 형식이면 따로 받지 않는다
+    const hasAudio = pick.acodec && pick.acodec !== 'none';
+    const a = hasAudio ? 0 : bytesOf(aac);
+    return v && a != null ? v + a : null;
+  };
+
+  const sizes = { best: videoFor(0), audio: bytesOf(m4a) };
+  for (const h of [1080, 720, 480, 360]) sizes[h] = videoFor(h);
+  return sizes;
+}
+
 /** yt-dlp 의 방대한 JSON 에서 화면에 필요한 것만 추린다 */
 function shapeInfo(info) {
   const formats = Array.isArray(info.formats) ? info.formats : [];
@@ -280,6 +318,7 @@ function shapeInfo(info) {
     heights,
     fpsByHeight,
     fpsBest,
+    sizes: estimateSizes(formats),
     hasSubtitles: Object.keys(info.subtitles || {}).length > 0,
     hasAutoSubtitles: Object.keys(info.automatic_captions || {}).length > 0,
     // 실제로 있는 자막 언어. 이 중 하나만 골라 받는다.

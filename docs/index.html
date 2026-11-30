@@ -8,14 +8,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>UtoV · 유튜브 영상에서 필요한 구간만</title>
-<meta name="description" content="유튜브 주소를 넣고 시작과 끝을 집으면 그 구간만 내려받는 윈도우 무료 프로그램. 수업 자료를 만드는 선생님을 위해 만들었습니다." />
+<title>UtoV · 유튜브 영상에서 필요한 구간만 골라 저장</title>
+<meta name="description" content="유튜브 주소를 넣고 시작과 끝을 집으면 영상을 받아 그 구간만 잘라 저장하는 윈도우 무료 프로그램. 수업 자료를 만드는 선생님을 위해 만들었습니다." />
 <meta name="theme-color" content="#F8F6F2" />
 <!-- 학교 안에서 나눠 쓰려고 만든 도구다. 검색으로 널리 퍼지지 않게 한다. -->
 <meta name="robots" content="noindex, nofollow" />
 
 <meta property="og:type" content="website" />
-<meta property="og:title" content="UtoV · 유튜브 영상에서 필요한 구간만" />
+<meta property="og:title" content="UtoV · 유튜브 영상에서 필요한 구간만 골라 저장" />
 <meta property="og:description" content="영상을 내려받고 필요한 구간을 자동으로 잘라 저장합니다. 윈도우용 무료 프로그램." />
 <meta property="og:image" content="https://unono915.github.io/UtoV/assets/app-light.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -69,6 +69,10 @@
         그 범위를 벗어나 영상을 내려받아 배포하거나 공개하면 저작권 침해가 될 수 있고,
         민사상 손해배상이나 형사 책임으로 이어질 수 있습니다.
       </p>
+      <p>
+        저작권과 별개로, <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">유튜브 서비스 약관</a>은
+        유튜브가 허락한 방법 밖에서 영상을 내려받는 것을 제한합니다. 약관도 함께 확인해 주세요.
+      </p>
       <p class="gate-tip">
         가능하면 저작권자가 이용을 허락한 영상(CC 라이선스 등)이나 직접 올린 영상을 쓰시기 바랍니다.
       </p>
@@ -120,10 +124,10 @@
   <!-- ─────────────────────────────────────────────── 첫 화면 -->
   <section class="hero" id="top">
     <p class="eyebrow">윈도우용 · 무료 · 설치 없이 실행</p>
-    <h1>영상 전체가 아니라,<br />필요한 구간만.</h1>
+    <h1>긴 영상에서,<br />필요한 구간만 골라 저장.</h1>
     <p class="lead">
-      유튜브 주소를 넣고 시작과 끝을 집으면 그 부분만 내려받습니다.
-      수업에서 쓸 3분을 위해 40분을 통째로 받을 이유가 없습니다.
+      유튜브 주소를 넣고 시작과 끝을 집으면 영상을 받아 그 부분만 잘라 저장합니다.
+      수업에서 쓸 3분을 찾으려고 40분짜리 파일을 뒤질 필요가 없습니다.
     </p>
 
     <div class="hero-cta">
@@ -159,7 +163,7 @@
       <li>
         <span class="f-n">01</span>
         <div class="f-body">
-          <h3>구간만 내려받기</h3>
+          <h3>구간만 잘라 저장</h3>
           <p>시작과 끝을 정하면 다운로드한 원본에서 해당 구간을 잘라 저장합니다. 시각은 <b>밀리초 단위</b>까지 적을 수 있고, 한 프레임씩 앞뒤로 옮겨 맞출 수 있습니다.</p>
         </div>
       </li>
@@ -238,6 +242,13 @@
   <section class="block get" id="get">
     <p class="kicker">내려받기</p>
     <h2 class="block-title">두 가지 중 하나를 고르세요</h2>
+    <!-- 아래 값은 스크립트가 꺼져 있거나 GitHub 에 묻지 못할 때 보이는 기본값이다.
+         새 버전을 낼 때 같이 고쳐 둔다. 평소에는 스크립트가 최신 릴리스로 바꿔 쓴다. -->
+    <p class="hero-meta release" id="release">
+      최신 버전 <b id="relVer">1.4.0</b> ·
+      <time id="relDate" datetime="2026-11-27">2026년 11월 27일</time> 업데이트 ·
+      <a id="relLink" href="https://github.com/unono915/UtoV/releases/latest" target="_blank" rel="noopener">바뀐 점 보기</a>
+    </p>
 
     <div class="downloads">
       <div class="dl">
@@ -336,6 +347,10 @@
         수업 목적이라도 「저작권법」 제25조가 정한 범위 안인지 확인해 주세요.
         가능하면 저작권자가 이용을 허락한 영상을 쓰시기를 권합니다.
       </p>
+      <p>
+        저작권과 별개로 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">유튜브 서비스 약관</a>도 지켜야 합니다.
+        약관은 유튜브가 허락한 방법 밖에서 영상을 내려받는 것을 제한하니 함께 확인해 주세요.
+      </p>
     </div>
   </section>
 
@@ -391,6 +406,28 @@
         done.dispatchEvent(new Event('change', { bubbles: true }));
       });
     }
+  })();
+
+  // 내려받기 구역의 버전과 날짜를 최신 릴리스에 맞춘다. 실패하면 HTML 에 적힌 값이 남는다.
+  (function release() {
+    if (!window.fetch) return;
+    fetch('https://api.github.com/repos/unono915/UtoV/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel || !rel.tag_name || !rel.published_at) return;
+        var when = new Date(rel.published_at);
+        if (isNaN(when)) return;
+        // 날짜는 한국 시각으로 센다
+        var k = new Date(when.getTime() + 9 * 3600 * 1000);
+        var y = k.getUTCFullYear(), m = k.getUTCMonth() + 1, d = k.getUTCDate();
+        var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+        document.getElementById('relVer').textContent = String(rel.tag_name).replace(/^v/, '');
+        var date = document.getElementById('relDate');
+        date.textContent = y + '년 ' + m + '월 ' + d + '일';
+        date.setAttribute('datetime', y + '-' + pad(m) + '-' + pad(d));
+        if (/^https:\/\/github\.com\//.test(rel.html_url || '')) document.getElementById('relLink').href = rel.html_url;
+      })
+      .catch(function () { /* 그대로 둔다 */ });
   })();
 
   // 스크롤하면 머리글에 경계선을 준다

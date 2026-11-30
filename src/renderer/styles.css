@@ -683,6 +683,8 @@ select {
 /* 실행 */
 .actions { display: flex; align-items: center; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
 .actions-note { font-size: var(--t-sm); color: var(--ink-2); }
+/* 단추 위 한 줄을 통째로 쓴다 */
+.actions-size { flex-basis: 100%; margin-bottom: -4px; font-size: var(--t-sm); color: var(--ink-2); }
 .actions-note b { font-weight: 620; color: var(--mark-deep); font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
 /* ------------------------------------------------------- 작업 목록 */

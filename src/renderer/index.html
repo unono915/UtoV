@@ -92,6 +92,10 @@
         「저작권법」 제25조는 수업 목적의 이용을 일정한 범위에서 허용하지만,
         그 범위를 벗어나 배포하거나 공개하면 저작권 침해가 될 수 있습니다.
       </p>
+      <p>
+        저작권과 별개로, 유튜브 서비스 약관(youtube.com/t/terms)은 유튜브가 허락한 방법 밖에서
+        영상을 내려받는 것을 제한합니다. 약관도 함께 확인해 주세요.
+      </p>
 
       <!-- 단추를 스크립트로 잠그지 않는다. 스크립트가 어긋나면 모두 체크해도
            시작할 수 없는 상태에 갇힌다. 빠진 항목은 브라우저가 짚어 준다. -->
@@ -278,6 +282,7 @@
       </section>
 
       <div class="actions">
+        <p class="actions-size" id="goSize" hidden></p>
         <button class="primary big" id="go">내려받기</button>
         <p class="actions-note" id="goNote"></p>
       </div>
@@ -322,6 +327,7 @@
 </template>
 
 <script src="timecode.js"></script>
+<script src="estimate.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

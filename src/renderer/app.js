@@ -27,6 +27,7 @@ function humanDur(sec) {
 
 /* 구간 시각(밀리초 단위)은 timecode.js 에서 가져온다 */
 const { hmsMs, parseTime, roundMs, stepFrame, previewTime, fpsFor } = window.UtovTime;
+const { sizeFor, sizeNote } = window.UtovEstimate;
 
 function bytes(n) {
   if (n == null || !Number.isFinite(n)) return '';
@@ -675,6 +676,7 @@ for (const btn of document.querySelectorAll('.segmented button')) {
 
 $('quality').onchange = async (e) => {
   paintNudgeTitles();
+  paintGoNote();
   state.settings = await window.utov.settings.set({ height: e.target.value });
 };
 
@@ -706,10 +708,22 @@ function paintGoNote() {
   const whole = state.start <= 0.01 && state.end >= dur - 0.01;
   const note = $('goNote');
   note.textContent = '';
+
+  // 단추 위: 원본을 얼마나 받게 되는지. 크기를 모르면 숨긴다.
+  const sizeText = sizeNote({
+    bytes: sizeFor(state.info, state.mode, $('quality').value),
+    duration: dur, start: state.start, end: state.end,
+  });
+  $('goSize').hidden = !sizeText;
+  $('goSize').textContent = sizeText || '';
+
   if (state.mode === 'audio') {
     note.append(whole ? '전체를 MP3 로 저장합니다.' : '선택한 구간을 MP3 로 저장합니다: ');
+  } else if (whole) {
+    note.append('전체를 MP4 로 저장합니다.');
   } else {
-    note.append(whole ? '전체를 MP4 로 저장합니다.' : '원본을 받은 뒤 선택한 구간만 저장합니다: ');
+    // 위에서 원본을 받는다고 이미 말했으면 되풀이하지 않는다
+    note.append(sizeText ? '선택한 구간을 MP4 로 저장합니다: ' : '원본을 받은 뒤 선택한 구간만 저장합니다: ');
   }
   if (!whole) {
     const b = document.createElement('b');
